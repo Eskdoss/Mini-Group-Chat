@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Chat App</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Header -->
+        <div class="chat-header">
+            <h2>🚀 Mini Group Chat</h2>
+            <div class="online-status">
+                <span class="status-dot"></span>
+                <span id="online-count">0 online</span>
+            </div>
+        </div>
+
+        <!-- Username Setup -->
+        <div id="username-setup" class="username-container">
+            <div class="username-card">
+                <h3>Welcome to the Group Chat! 👋</h3>
+                <input type="text" id="username-input" placeholder="Enter your username" maxlength="20">
+                <button id="join-btn">Join Chat</button>
+            </div>
+        </div>
+
+        <!-- Chat Interface -->
+        <div id="chat-interface" class="chat-interface" style="display: none;">
+            <!-- Messages Container -->
+            <div class="messages-container" id="messages-container">
+                <!-- Messages will be dynamically added here -->
+            </div>
+
+            <!-- Message Input -->
+            <div class="message-input-container">
+                <div class="input-wrapper">
+                    <input type="text" id="message-input" placeholder="Type your message..." maxlength="500">
+                    <button id="emoji-btn" class="emoji-btn">😊</button>
+                    <button id="send-btn" class="send-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Emoji Picker -->
+            <div id="emoji-picker" class="emoji-picker" style="display: none;">
+                <div class="emoji-grid">
+                    <span class="emoji">😊</span>
+                    <span class="emoji">😂</span>
+                    <span class="emoji">❤️</span>
+                    <span class="emoji">👍</span>
+                    <span class="emoji">👎</span>
+                    <span class="emoji">😢</span>
+                    <span class="emoji">😡</span>
+                    <span class="emoji">🎉</span>
+                    <span class="emoji">🔥</span>
+                    <span class="emoji">💯</span>
+                    <span class="emoji">🚀</span>
+                    <span class="emoji">⭐</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Typing Indicator -->
+        <div id="typing-indicator" class="typing-indicator" style="display: none;">
+            <div class="typing-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <span id="typing-text">Someone is typing...</span>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
